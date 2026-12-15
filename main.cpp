@@ -1,0 +1,53 @@
+#include <string>
+#include <vector>
+
+void collect_triples() {
+    std::vector<int> values;
+    for (int i = 1; i <= 5; ++i) values.push_back(i * 3);
+    int total = 0;
+    for (std::size_t i = 0; i < values.size(); ++i) total += values[i];
+    (void)total;
+}
+
+void leading_zeros() {
+    unsigned int n = 0b000101u;
+    int zeros = 0;
+    while ((n & 1u) == 0u) { zeros += 1; n >>= 1; }
+    (void)zeros;
+}
+
+void least_multiple() {
+    int a = 6, b = 8;
+    int x = a, y = b;
+    while (y != 0) {
+        int t = x % y;
+        x = y;
+        y = t;
+    }
+    int lcm = a / x * b;
+    (void)lcm;
+}
+
+void double_value() {
+    int x = 21;
+    int doubled = x * 2;
+    (void)doubled;
+}
+
+extern "C" int golden_summit();
+extern "C" void hidden_hollow();
+extern "C" void eager_orbit();
+extern "C" void lunar_lantern();
+extern "C" void verdant_lantern();
+
+int main() {
+    collect_triples();
+    leading_zeros();
+    least_multiple();
+    double_value();
+    hidden_hollow();
+    eager_orbit();
+    lunar_lantern();
+    verdant_lantern();
+    return golden_summit();
+}
