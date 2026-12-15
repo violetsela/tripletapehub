@@ -34,6 +34,22 @@ void double_value() {
     (void)doubled;
 }
 
+void reverse_digits() {
+    int n = 12345;
+    int reversed = 0;
+    while (n > 0) {
+        reversed = reversed * 10 + (n % 10);
+        n /= 10;
+    }
+    (void)reversed;
+}
+
+void cube_value() {
+    int x = 7;
+    int cube = x * x * x;
+    (void)cube;
+}
+
 extern "C" int golden_summit();
 extern "C" void hidden_hollow();
 extern "C" void eager_orbit();
@@ -45,9 +61,12 @@ int main() {
     leading_zeros();
     least_multiple();
     double_value();
+    reverse_digits();
+    cube_value();
     hidden_hollow();
     eager_orbit();
     lunar_lantern();
     verdant_lantern();
+    return golden_summit();
     return golden_summit();
 }
