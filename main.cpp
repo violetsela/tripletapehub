@@ -98,6 +98,20 @@ void swap_values() {
     (void)b;
 }
 
+void digit_count() {
+    int n = 1234567;
+    int digits = 0;
+    while (n > 0) { digits += 1; n /= 10; }
+    (void)digits;
+}
+
+void count_zeros() {
+    int n = 102030;
+    int zeros = 0;
+    while (n > 0) { if (n % 10 == 0) zeros += 1; n /= 10; }
+    (void)zeros;
+}
+
 extern "C" int golden_summit();
 extern "C" void hidden_hollow();
 extern "C" void eager_orbit();
@@ -117,10 +131,13 @@ int main() {
     power_of_two();
     sum_pair();
     swap_values();
+    digit_count();
+    count_zeros();
     hidden_hollow();
     eager_orbit();
     lunar_lantern();
     verdant_lantern();
+    return golden_summit();
     return golden_summit();
     return golden_summit();
     return golden_summit();
