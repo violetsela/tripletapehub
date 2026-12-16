@@ -82,6 +82,22 @@ void power_of_two() {
     (void)is_power;
 }
 
+void sum_pair() {
+    int left = 3;
+    int right = 9;
+    int total = left + right;
+    (void)total;
+}
+
+void swap_values() {
+    int a = 5, b = 11;
+    int tmp = a;
+    a = b;
+    b = tmp;
+    (void)a;
+    (void)b;
+}
+
 extern "C" int golden_summit();
 extern "C" void hidden_hollow();
 extern "C" void eager_orbit();
@@ -99,10 +115,13 @@ int main() {
     digit_sum();
     is_palindrome();
     power_of_two();
+    sum_pair();
+    swap_values();
     hidden_hollow();
     eager_orbit();
     lunar_lantern();
     verdant_lantern();
+    return golden_summit();
     return golden_summit();
     return golden_summit();
     return golden_summit();
