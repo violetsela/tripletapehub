@@ -67,15 +67,6 @@ void digit_sum() {
     (void)total;
 }
 
-void is_palindrome() {
-    std::string text = "level";
-    bool palindrome = true;
-    for (std::size_t i = 0; i < text.size() / 2; ++i) {
-        if (text[i] != text[text.size() - 1 - i]) { palindrome = false; break; }
-    }
-    (void)palindrome;
-}
-
 void power_of_two() {
     unsigned int n = 64u;
     bool is_power = (n != 0u) && ((n & (n - 1u)) == 0u);
@@ -127,7 +118,6 @@ int main() {
     cube_value();
     integer_sqrt();
     digit_sum();
-    is_palindrome();
     power_of_two();
     sum_pair();
     swap_values();
@@ -137,6 +127,7 @@ int main() {
     eager_orbit();
     lunar_lantern();
     verdant_lantern();
+    return golden_summit();
     return golden_summit();
     return golden_summit();
     return golden_summit();
