@@ -16,18 +16,6 @@ void leading_zeros() {
     (void)zeros;
 }
 
-void least_multiple() {
-    int a = 6, b = 8;
-    int x = a, y = b;
-    while (y != 0) {
-        int t = x % y;
-        x = y;
-        y = t;
-    }
-    int lcm = a / x * b;
-    (void)lcm;
-}
-
 void double_value() {
     int x = 21;
     int doubled = x * 2;
@@ -119,7 +107,6 @@ extern "C" void verdant_lantern();
 int main() {
     collect_triples();
     leading_zeros();
-    least_multiple();
     double_value();
     reverse_digits();
     integer_sqrt();
@@ -134,6 +121,7 @@ int main() {
     eager_orbit();
     lunar_lantern();
     verdant_lantern();
+    return golden_summit();
     return golden_summit();
     return golden_summit();
     return golden_summit();
