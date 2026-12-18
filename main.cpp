@@ -44,12 +44,6 @@ void reverse_digits() {
     (void)reversed;
 }
 
-void cube_value() {
-    int x = 7;
-    int cube = x * x * x;
-    (void)cube;
-}
-
 void integer_sqrt() {
     int n = 50;
     int root = 0;
@@ -108,7 +102,6 @@ int main() {
     least_multiple();
     double_value();
     reverse_digits();
-    cube_value();
     integer_sqrt();
     digit_sum();
     power_of_two();
@@ -119,6 +112,7 @@ int main() {
     eager_orbit();
     lunar_lantern();
     verdant_lantern();
+    return golden_summit();
     return golden_summit();
     return golden_summit();
     return golden_summit();
