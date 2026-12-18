@@ -90,6 +90,26 @@ void digit_count() {
     (void)digits;
 }
 
+void compute_second_largest() {
+    int arr[9] = {12, 35, 1, 10, 34, 35, 1, 20, 34};
+    int largest = arr[0], second = -2147483647;
+    for (int v : arr) {
+        if (v > largest) { second = largest; largest = v; }
+        else if (v < largest && v > second) second = v;
+    }
+    (void)second;
+}
+
+void reverse_prefix_until_char() {
+    std::string word = "abcdefd";
+    char ch = 'd';
+    std::size_t pos = word.find(ch);
+    if (pos != std::string::npos) {
+        for (std::size_t l = 0, r = pos; l < r; ++l, --r) std::swap(word[l], word[r]);
+    }
+    (void)word;
+}
+
 extern "C" int golden_summit();
 extern "C" void hidden_hollow();
 extern "C" void eager_orbit();
@@ -108,10 +128,13 @@ int main() {
     sum_pair();
     swap_values();
     digit_count();
+    compute_second_largest();
+    reverse_prefix_until_char();
     hidden_hollow();
     eager_orbit();
     lunar_lantern();
     verdant_lantern();
+    return golden_summit();
     return golden_summit();
     return golden_summit();
     return golden_summit();
