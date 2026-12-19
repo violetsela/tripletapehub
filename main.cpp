@@ -98,6 +98,32 @@ void reverse_prefix_until_char() {
     (void)word;
 }
 
+void compute_bit_rank() {
+    unsigned int word = 0b1101011011u;
+    unsigned int position = 6u;
+    unsigned int prefix_mask = (1u << position) - 1u;
+    unsigned int prefix = word & prefix_mask;
+    int rank = 0;
+    while (prefix != 0u) {
+        prefix &= prefix - 1u;
+        ++rank;
+    }
+    int result = rank;
+    (void)result;
+}
+
+void detect_neon_number() {
+    int n = 9;
+    int square = n * n;
+    int s = 0;
+    while (square > 0) {
+        s += square % 10;
+        square /= 10;
+    }
+    bool neon = (s == n);
+    (void)neon;
+}
+
 extern "C" int golden_summit();
 extern "C" void hidden_hollow();
 extern "C" void eager_orbit();
@@ -117,19 +143,11 @@ int main() {
     digit_count();
     compute_second_largest();
     reverse_prefix_until_char();
+    compute_bit_rank();
+    detect_neon_number();
     hidden_hollow();
     eager_orbit();
     lunar_lantern();
     verdant_lantern();
-    return golden_summit();
-    return golden_summit();
-    return golden_summit();
-    return golden_summit();
-    return golden_summit();
-    return golden_summit();
-    return golden_summit();
-    return golden_summit();
-    return golden_summit();
-    return golden_summit();
     return golden_summit();
 }
