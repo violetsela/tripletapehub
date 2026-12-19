@@ -124,6 +124,32 @@ void detect_neon_number() {
     (void)neon;
 }
 
+void count_maze_wall_cells() {
+    std::vector<std::string> maze = {"#########", "#...#...#", "#.#.#.#.#", "#.#...#.#", "#.#####.#", "#.......#", "#########"};
+    int walls = 0, passages = 0, dead_ends = 0;
+    for (std::size_t r = 1; r + 1 < maze.size(); ++r)
+        for (std::size_t c = 1; c + 1 < maze[r].size(); ++c) {
+            if (maze[r][c] == '#') { walls++; continue; }
+            passages++;
+            int open = (maze[r - 1][c] == '.') + (maze[r + 1][c] == '.') + (maze[r][c - 1] == '.') + (maze[r][c + 1] == '.');
+            if (open <= 1) dead_ends++;
+        }
+    int result = walls * 100 + passages * 10 + dead_ends;
+    (void)result;
+}
+
+void compute_pairwise_sum_max() {
+    std::vector<int> nums = {-5, 3, 8, -2, 11, 0, 7};
+    long long best = static_cast<long long>(nums[0]) + nums[1];
+    for (std::size_t i = 0; i < nums.size(); ++i) {
+        for (std::size_t j = i + 1; j < nums.size(); ++j) {
+            long long s = static_cast<long long>(nums[i]) + nums[j];
+            if (s > best) best = s;
+        }
+    }
+    (void)best;
+}
+
 extern "C" int golden_summit();
 extern "C" void hidden_hollow();
 extern "C" void eager_orbit();
@@ -145,6 +171,8 @@ int main() {
     reverse_prefix_until_char();
     compute_bit_rank();
     detect_neon_number();
+    count_maze_wall_cells();
+    compute_pairwise_sum_max();
     hidden_hollow();
     eager_orbit();
     lunar_lantern();
