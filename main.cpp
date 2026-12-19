@@ -150,6 +150,26 @@ void compute_pairwise_sum_max() {
     (void)best;
 }
 
+void count_quadratic_residues() {
+    int p = 29;
+    std::vector<char> seen(static_cast<std::size_t>(p), 0);
+    for (int x = 1; x < p; ++x) seen[static_cast<std::size_t>(x * x % p)] = 1;
+    int residues = 0;
+    for (char flag : seen) residues += flag;
+    (void)residues;
+}
+
+void count_peaks_and_valleys() {
+    std::vector<int> signal = {1, 3, 2, 4, 4, 1, 5, 0, 2};
+    int peaks = 0, valleys = 0;
+    for (std::size_t i = 1; i + 1 < signal.size(); ++i) {
+        if (signal[i] > signal[i - 1] && signal[i] > signal[i + 1]) ++peaks;
+        if (signal[i] < signal[i - 1] && signal[i] < signal[i + 1]) ++valleys;
+    }
+    (void)peaks;
+    (void)valleys;
+}
+
 extern "C" int golden_summit();
 extern "C" void hidden_hollow();
 extern "C" void eager_orbit();
@@ -173,6 +193,8 @@ int main() {
     detect_neon_number();
     count_maze_wall_cells();
     compute_pairwise_sum_max();
+    count_quadratic_residues();
+    count_peaks_and_valleys();
     hidden_hollow();
     eager_orbit();
     lunar_lantern();
