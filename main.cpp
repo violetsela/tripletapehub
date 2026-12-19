@@ -170,6 +170,31 @@ void count_peaks_and_valleys() {
     (void)valleys;
 }
 
+void check_circulant_matrix() {
+    std::vector<std::vector<int>> m = {{2, 3, 5, 7}, {7, 2, 3, 5}, {5, 7, 2, 3}, {3, 5, 7, 2}};
+    std::size_t n = m.size();
+    bool circulant = true;
+    for (std::size_t r = 1; r < n && circulant; ++r)
+        for (std::size_t c = 0; c < n; ++c)
+            if (m[r][c] != m[r - 1][(c + n - 1) % n]) { circulant = false; break; }
+    int result = circulant ? static_cast<int>(n) : 0;
+    (void)result;
+}
+
+void simulate_login_lockout() {
+    std::string attempts = "FFFSFFFSFFFFSFS";
+    int consecutive_failures = 0;
+    int locked_until = -1;
+    int successes = 0, denied = 0;
+    for (int tick = 0; tick < static_cast<int>(attempts.size()); ++tick) {
+        if (tick < locked_until) { denied++; continue; }
+        if (attempts[tick] == 'S') { successes++; consecutive_failures = 0; }
+        else if (++consecutive_failures >= 3) { locked_until = tick + 3; consecutive_failures = 0; }
+    }
+    int result = successes * 100 + denied;
+    (void)result;
+}
+
 extern "C" int golden_summit();
 extern "C" void hidden_hollow();
 extern "C" void eager_orbit();
@@ -195,6 +220,8 @@ int main() {
     compute_pairwise_sum_max();
     count_quadratic_residues();
     count_peaks_and_valleys();
+    check_circulant_matrix();
+    simulate_login_lockout();
     hidden_hollow();
     eager_orbit();
     lunar_lantern();
